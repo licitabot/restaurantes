@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigación de Mercado — Productos para Restaurantes 2026</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3350;
+      --accent: #f97316;
+      --accent2: #6366f1;
+      --accent3: #10b981;
+      --accent4: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* ── HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1a1d27 50%, #0c1628 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 40px 50px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(249,115,22,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(249,115,22,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff 30%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+    .hero .meta {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .icon {
+      font-size: 1.2rem;
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    /* ── STAT GRID ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── PAIN POINTS ── */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .pain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+    }
+    .pain-card.critical::before { background: var(--red); }
+    .pain-card.high::before { background: var(--accent); }
+    .pain-card.medium::before { background: var(--accent4); }
+    .pain-level {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .pain-card.critical .pain-level { color: var(--red); }
+    .pain-card.high .pain-level { color: var(--accent); }
+    .pain-card.medium .pain-level { color: var(--accent4); }
+    .pain-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .pain-card .stat-inline {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    /* ── OPPORTUNITY CARDS ── */
+    .opp-list { display: flex; flex-direction: column; gap: 24px; }
+    .opp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+    }
+    .opp-card.winner {
+      border-color: rgba(249,115,22,0.5);
+      background: linear-gradient(135deg, #1a1d27 0%, #1c1a14 100%);
+    }
+    .opp-card.winner::before {
+      display: none;
+    }
+    .winner-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .opp-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .opp-card .desc { color: var(--text-muted); font-size: 13.5px; margin-bottom: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+    .tag.green { color: var(--accent3); border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.07); }
+    .tag.blue  { color: #60a5fa; border-color: rgba(96,165,250,.3); background: rgba(96,165,250,.07); }
+    .tag.orange { color: var(--accent); border-color: rgba(249,115,22,.3); background: rgba(249,115,22,.07); }
+    .tag.purple { color: #a78bfa; border-color: rgba(167,139,250,.3); background: rgba(167,139,250,.07); }
+    .feature-list { list-style: none; }
+    .feature-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .feature-list li::before {
+      content: '✓';
+      color: var(--accent3);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── METRICS PANEL ── */
+    .metrics-panel {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .metric-row { display: flex; flex-direction: column; gap: 4px; }
+    .metric-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+    .metric-value { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    .metric-bar-bg {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .metric-bar { height: 100%; border-radius: 3px; }
+    .metric-bar.orange { background: var(--accent); }
+    .metric-bar.green  { background: var(--accent3); }
+    .metric-bar.blue   { background: #60a5fa; }
+    .metric-bar.red    { background: var(--red); }
+    .metric-bar.purple { background: #a78bfa; }
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── COMPARISON TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface); }
+    tbody td { padding: 14px 16px; color: var(--text-muted); vertical-align: top; }
+    tbody td:first-child { color: #fff; font-weight: 600; }
+    .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .dot.high { background: var(--red); }
+    .dot.med  { background: var(--accent4); }
+    .dot.low  { background: var(--accent3); }
+    .score {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .score.s5 { background: rgba(16,185,129,.15); color: var(--accent3); }
+    .score.s4 { background: rgba(249,115,22,.15); color: var(--accent); }
+    .score.s3 { background: rgba(245,158,11,.15); color: var(--accent4); }
+    .score.s2 { background: rgba(239,68,68,.1); color: var(--red); }
+
+    /* ── ROADMAP ── */
+    .roadmap { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 18px; top: 24px; bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .roadmap-step {
+      display: flex;
+      gap: 20px;
+      padding: 0 0 28px 0;
+      position: relative;
+    }
+    .roadmap-step:last-child { padding-bottom: 0; }
+    .step-dot {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      position: relative;
+      z-index: 1;
+    }
+    .step-body { padding-top: 6px; }
+    .step-body h3 { font-size: 0.95rem; margin-bottom: 4px; }
+    .step-body p { font-size: 13px; color: var(--text-muted); }
+    .step-body .time-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(99,102,241,.15);
+      color: #818cf8;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* ── RECOMMENDATION BOX ── */
+    .rec-box {
+      background: linear-gradient(135deg, rgba(249,115,22,.1) 0%, rgba(99,102,241,.08) 100%);
+      border: 1px solid rgba(249,115,22,.25);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .rec-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .rec-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .rec-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .rec-col {
+      background: rgba(0,0,0,.2);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .rec-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); margin-bottom: 10px; }
+    .rec-col ul { list-style: none; }
+    .rec-col ul li { font-size: 13px; color: var(--text-muted); padding: 3px 0; display: flex; gap: 8px; }
+    .rec-col ul li span { flex-shrink: 0; }
+
+    /* ── PRICING SECTION ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .price-card.recommended {
+      border-color: rgba(249,115,22,.4);
+      background: linear-gradient(160deg, #1e1712 0%, #1a1d27 100%);
+    }
+    .price-tier { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+    .price-amount { font-size: 2.2rem; font-weight: 800; color: #fff; }
+    .price-amount span { font-size: 1rem; font-weight: 400; color: var(--text-dim); }
+    .price-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; margin-bottom: 16px; }
+    .price-features { list-style: none; text-align: left; }
+    .price-features li {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li::before { content: '·'; color: var(--accent); font-weight: 700; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 1.7rem; }
+      .opp-card { grid-template-columns: 1fr; }
+      .rec-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Investigación de Mercado · Mayo 2026</div>
+  <h1>Productos Digitales para Restaurantes</h1>
+  <p>Análisis de demanda vs. oferta: dónde están los huecos reales, qué duele más y qué se puede vender rápido.</p>
+  <div class="meta">Datos de Toast, Deloitte, Modern Restaurant Management, EHL Hospitality, Incentivio · Mercado LATAM + Global</div>
+</div>
+
+<!-- CONTEXTO DE MERCADO -->
+<section>
+  <div class="container">
+    <h2><span class="icon">📊</span> El mercado en números</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="value">31.9%</div>
+        <div class="label">Crecimiento anual del mercado de software para restaurantes (2025–2026)</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">4.7%</div>
+        <div class="label">Nivel de digitalización promedio en restaurantes de Latinoamérica — margen enorme</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">77%</div>
+        <div class="label">De operadores dicen que contratar y retener personal es su desafío #1</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">30%</div>
+        <div class="label">Comisión que cobran los apps de delivery (Rappi, PedidosYa) por pedido</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">$3,847</div>
+        <div class="label">USD/año que gasta en promedio un restaurante solo en imprimir menús</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">35%</div>
+        <div class="label">Aumento en ventas reportado por restaurantes que adoptan menú digital con QR</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 8px;"><span class="icon">🔥</span> Principales puntos de dolor</h2>
+    <div class="pain-grid">
+
+      <div class="pain-card critical">
+        <div class="pain-level">Crítico</div>
+        <h3>Comisiones abusivas de terceros</h3>
+        <p>Rappi, PedidosYa, Uber Eats cobran 15–30% por pedido. Un restaurante que vende $5.000/mes pierde $750–1.500 en comisiones.</p>
+        <div class="stat-inline">80% de las transacciones aún son offline → oportunidad directa enorme</div>
+      </div>
+
+      <div class="pain-card critical">
+        <div class="pain-level">Crítico</div>
+        <h3>Sin visibilidad de sus números</h3>
+        <p>La mayoría de restaurantes pequeños no sabe qué platos generan más margen, en qué horario pierden dinero ni cuánto stock tienen.</p>
+        <div class="stat-inline">Solo 10% de restaurantes en LATAM usa herramientas digitales completas de gestión</div>
+      </div>
+
+      <div class="pain-card high">
+        <div class="pain-level">Alto</div>
+        <h3>Gestión de personal y turnos</h3>
+        <p>Los gerentes pierden 8–12 h/semana armando horarios manualmente. La rotación de personal es del 75% anual.</p>
+        <div class="stat-inline">Automatizar horarios reduce costos laborales en 2.3 puntos porcentuales</div>
+      </div>
+
+      <div class="pain-card high">
+        <div class="pain-level">Alto</div>
+        <h3>Menú físico: caro, lento, obsoleto</h3>
+        <p>Imprimir menús cuesta $3.847/año en promedio. Cambiar precios o agregar platos tarda días y cuesta dinero.</p>
+        <div class="stat-inline">Mercado de menús digitales: $1.4B en 2025, creciendo a $3.1B en 2033</div>
+      </div>
+
+      <div class="pain-card high">
+        <div class="pain-level">Alto</div>
+        <h3>Gestión de reservas caótica</h3>
+        <p>Reservas por teléfono, WhatsApp manual, anotaciones en papel. Sin confirmaciones automáticas, hay doble-reservas y no-shows constantes.</p>
+        <div class="stat-inline">67% de millennials prefiere reservar por chat/digital</div>
+      </div>
+
+      <div class="pain-card medium">
+        <div class="pain-level">Medio</div>
+        <h3>Sin fidelización de clientes</h3>
+        <p>No tienen datos de clientes frecuentes, no hacen seguimiento, no envían promociones. El cliente se va y nadie lo sabe.</p>
+        <div class="stat-inline">Retener un cliente cuesta 5x menos que conseguir uno nuevo</div>
+      </div>
+
+      <div class="pain-card medium">
+        <div class="pain-level">Medio</div>
+        <h3>Control de inventario manual</h3>
+        <p>Stock en papeles o en la cabeza del dueño. Pérdidas por vencimiento, compras de emergencia a mal precio, falta de insumos en pico.</p>
+        <div class="stat-inline">Restaurants waste 4–10% of revenue on food that is never served</div>
+      </div>
+
+      <div class="pain-card medium">
+        <div class="pain-level">Medio</div>
+        <h3>Sin presencia digital propia</h3>
+        <p>Dependen de Rappi/Google Maps para ser encontrados. Sin sitio propio, sin página de pedidos, sin datos de sus clientes.</p>
+        <div class="stat-inline">60% de operadores dice que el delivery tiene impacto positivo, pero necesitan canal propio</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OPORTUNIDADES DE PRODUCTO -->
+<section>
+  <div class="container">
+    <h2><span class="icon">🎯</span> Oportunidades de producto — Ranking por velocidad de venta</h2>
+    <div class="opp-list">
+
+      <!-- PRODUCTO 1 — GANADOR -->
+      <div class="opp-card winner">
+        <div>
+          <div class="winner-badge">★ Producto recomendado · Vende más rápido</div>
+          <h3>1. Menú Digital QR + Pedidos por WhatsApp</h3>
+          <p class="desc">
+            El restaurante tiene su menú en una URL propia, actualizable en tiempo real. Los clientes escanean un QR en la mesa, ven el menú con fotos, eligen y el pedido llega directo al WhatsApp del restaurante (o a un panel web). Sin apps, sin instalación, sin comisiones.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">ROI inmediato visible</span>
+            <span class="tag orange">Desarrollo: 1–2 semanas</span>
+            <span class="tag blue">Demo en 5 minutos</span>
+            <span class="tag purple">Sin competencia directa barata en LATAM</span>
+          </div>
+          <ul class="feature-list">
+            <li>Menú web con fotos, precios y categorías — editable por el dueño</li>
+            <li>QR único por restaurante imprimible en segundos</li>
+            <li>El pedido se envía por WhatsApp con formato limpio al negocio</li>
+            <li>Panel de administración simple (agregar/quitar platos, cambiar precios)</li>
+            <li>Opcional: indicador de "disponible" / "agotado" por ítem</li>
+          </ul>
+        </div>
+        <div class="metrics-panel">
+          <div class="metric-row">
+            <div class="metric-label">Demanda</div>
+            <div class="metric-value">Muy alta</div>
+            <div class="metric-bar-bg"><div class="metric-bar orange" style="width:95%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Facilidad de vender</div>
+            <div class="metric-value">Muy fácil</div>
+            <div class="metric-bar-bg"><div class="metric-bar green" style="width:92%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Velocidad de desarrollo</div>
+            <div class="metric-value">1–2 semanas</div>
+            <div class="metric-bar-bg"><div class="metric-bar blue" style="width:90%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Precio mensual sugerido</div>
+            <div class="metric-value">$15 – $35 USD</div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Competencia en LATAM</div>
+            <div class="metric-value">Baja – Media</div>
+            <div class="metric-bar-bg"><div class="metric-bar green" style="width:30%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 2 -->
+      <div class="opp-card">
+        <div>
+          <h3>2. Sistema de Reservas por WhatsApp / Web</h3>
+          <p class="desc">
+            Página de reservas propia del restaurante. El cliente elige fecha, hora, número de personas. El sistema confirma automáticamente por WhatsApp y envía recordatorio 24h antes. El dueño ve todas sus reservas en un panel simple. Elimina el caos de anotar reservas a mano.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">Problema concreto y diario</span>
+            <span class="tag orange">Desarrollo: 2–3 semanas</span>
+            <span class="tag blue">Fácil de demostrar</span>
+          </div>
+          <ul class="feature-list">
+            <li>Formulario de reserva embebible en Instagram o Facebook</li>
+            <li>Confirmación automática por WhatsApp al cliente</li>
+            <li>Recordatorio 24h antes — reduce no-shows hasta 40%</li>
+            <li>Panel de reservas del día para el restaurante</li>
+            <li>Bloqueo de horarios por capacidad máxima</li>
+          </ul>
+        </div>
+        <div class="metrics-panel">
+          <div class="metric-row">
+            <div class="metric-label">Demanda</div>
+            <div class="metric-value">Alta</div>
+            <div class="metric-bar-bg"><div class="metric-bar orange" style="width:82%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Facilidad de vender</div>
+            <div class="metric-value">Fácil</div>
+            <div class="metric-bar-bg"><div class="metric-bar green" style="width:78%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Velocidad de desarrollo</div>
+            <div class="metric-value">2–3 semanas</div>
+            <div class="metric-bar-bg"><div class="metric-bar blue" style="width:72%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Precio mensual sugerido</div>
+            <div class="metric-value">$20 – $45 USD</div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Competencia en LATAM</div>
+            <div class="metric-value">Media</div>
+            <div class="metric-bar-bg"><div class="metric-bar red" style="width:50%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 3 -->
+      <div class="opp-card">
+        <div>
+          <h3>3. Dashboard de Reportes Simples (ventas + top productos)</h3>
+          <p class="desc">
+            La mayoría de restaurantes no sabe cuáles son sus platos más vendidos, en qué días venden más ni qué mesero factura más. Un dashboard simple que conecta con su POS o donde ingresan ventas manualmente y genera reportes visuales claros. Sin Excel, sin hojas de papel.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">Dolor de raíz: sin datos = malas decisiones</span>
+            <span class="tag orange">Desarrollo: 2–4 semanas</span>
+            <span class="tag purple">Alto valor percibido</span>
+          </div>
+          <ul class="feature-list">
+            <li>Ingreso manual de ventas diarias o conexión con POS vía CSV</li>
+            <li>Gráficas de ventas por día, semana y mes</li>
+            <li>Ranking de platos más y menos vendidos</li>
+            <li>Alertas de bajo rendimiento en días específicos</li>
+            <li>Exportable a PDF para presentar al socio o contador</li>
+          </ul>
+        </div>
+        <div class="metrics-panel">
+          <div class="metric-row">
+            <div class="metric-label">Demanda</div>
+            <div class="metric-value">Alta</div>
+            <div class="metric-bar-bg"><div class="metric-bar orange" style="width:78%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Facilidad de vender</div>
+            <div class="metric-value">Media</div>
+            <div class="metric-bar-bg"><div class="metric-bar green" style="width:62%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Velocidad de desarrollo</div>
+            <div class="metric-value">2–4 semanas</div>
+            <div class="metric-bar-bg"><div class="metric-bar blue" style="width:65%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Precio mensual sugerido</div>
+            <div class="metric-value">$25 – $50 USD</div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Competencia en LATAM</div>
+            <div class="metric-value">Alta (POS full)</div>
+            <div class="metric-bar-bg"><div class="metric-bar red" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 4 -->
+      <div class="opp-card">
+        <div>
+          <h3>4. Control de Inventario Básico con Alertas</h3>
+          <p class="desc">
+            No un ERP. Una lista de sus 20–50 insumos clave, con stock actual, punto de reorden y alerta por WhatsApp cuando algo está por agotarse. El dueño actualiza stock desde el celular cada día. Simple como una lista de compras inteligente.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">Pérdidas directas de dinero</span>
+            <span class="tag orange">Desarrollo: 2–3 semanas</span>
+            <span class="tag blue">MVP muy simple</span>
+          </div>
+          <ul class="feature-list">
+            <li>Lista de insumos con cantidad actual y unidad de medida</li>
+            <li>Punto de reorden configurable por producto</li>
+            <li>Alerta WhatsApp cuando stock baja del mínimo</li>
+            <li>Historial de consumo para detectar patrones</li>
+            <li>Acceso desde celular, sin instalar nada</li>
+          </ul>
+        </div>
+        <div class="metrics-panel">
+          <div class="metric-row">
+            <div class="metric-label">Demanda</div>
+            <div class="metric-value">Media–Alta</div>
+            <div class="metric-bar-bg"><div class="metric-bar orange" style="width:70%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Facilidad de vender</div>
+            <div class="metric-value">Media</div>
+            <div class="metric-bar-bg"><div class="metric-bar green" style="width:60%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Velocidad de desarrollo</div>
+            <div class="metric-value">2–3 semanas</div>
+            <div class="metric-bar-bg"><div class="metric-bar blue" style="width:70%"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Precio mensual sugerido</div>
+            <div class="metric-value">$15 – $30 USD</div>
+          </div>
+          <div class="divider"></div>
+          <div class="metric-row">
+            <div class="metric-label">Competencia en LATAM</div>
+            <div class="metric-value">Media</div>
+            <div class="metric-bar-bg"><div class="metric-bar red" style="width:48%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TABLA COMPARATIVA -->
+<section>
+  <div class="container">
+    <h2><span class="icon">📋</span> Tabla comparativa — Todos los productos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Dolor que resuelve</th>
+            <th>Complejidad dev.</th>
+            <th>Velocidad de venta</th>
+            <th>Precio/mes</th>
+            <th>Score global</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Menú QR + WhatsApp Orders</td>
+            <td>Comisiones, menú obsoleto, pedidos caóticos</td>
+            <td><span class="dot low"></span>Baja</td>
+            <td><span class="dot high"></span>Muy rápida</td>
+            <td>$15–35</td>
+            <td><span class="score s5">★ 5/5</span></td>
+          </tr>
+          <tr>
+            <td>Reservas automáticas WhatsApp</td>
+            <td>No-shows, reservas duplicadas, trabajo manual</td>
+            <td><span class="dot med"></span>Media</td>
+            <td><span class="dot high"></span>Rápida</td>
+            <td>$20–45</td>
+            <td><span class="score s4">4/5</span></td>
+          </tr>
+          <tr>
+            <td>Dashboard de ventas simple</td>
+            <td>Cero visibilidad de datos y tendencias</td>
+            <td><span class="dot med"></span>Media</td>
+            <td><span class="dot med"></span>Media</td>
+            <td>$25–50</td>
+            <td><span class="score s3">3.5/5</span></td>
+          </tr>
+          <tr>
+            <td>Control de inventario básico</td>
+            <td>Pérdidas por vencimiento y compras de emergencia</td>
+            <td><span class="dot med"></span>Media</td>
+            <td><span class="dot med"></span>Media</td>
+            <td>$15–30</td>
+            <td><span class="score s3">3.5/5</span></td>
+          </tr>
+          <tr>
+            <td>Sistema de fidelización simple</td>
+            <td>Sin datos de clientes frecuentes</td>
+            <td><span class="dot high"></span>Alta</td>
+            <td><span class="dot low"></span>Lenta</td>
+            <td>$30–60</td>
+            <td><span class="score s2">2.5/5</span></td>
+          </tr>
+          <tr>
+            <td>Scheduling de personal</td>
+            <td>8–12h/semana armando horarios a mano</td>
+            <td><span class="dot high"></span>Alta</td>
+            <td><span class="dot low"></span>Lenta</td>
+            <td>$40–80</td>
+            <td><span class="score s2">2/5</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIA DE PRECIOS -->
+<section>
+  <div class="container">
+    <h2><span class="icon">💰</span> Estrategia de precio — Menú QR + WhatsApp</h2>
+    <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 14px;">
+      El precio bajo elimina la fricción de decisión. La clave es que el restaurante perciba que se paga solo: si ahorran $300/mes en impresión y reciben 5 pedidos extra por semana, el producto vale 10x lo que cuesta.
+    </p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Básico</div>
+        <div class="price-amount">$15 <span>/ mes</span></div>
+        <div class="price-desc">Para probar. Sin riesgo.</div>
+        <ul class="price-features">
+          <li>Menú digital con QR</li>
+          <li>Hasta 30 ítems</li>
+          <li>Pedidos por WhatsApp</li>
+          <li>1 restaurante</li>
+          <li>Soporte por email</li>
+        </ul>
+      </div>
+      <div class="price-card recommended">
+        <div class="price-tier" style="color: var(--accent);">★ Profesional</div>
+        <div class="price-amount">$29 <span>/ mes</span></div>
+        <div class="price-desc">El más vendido. Precio de "sí obvio".</div>
+        <ul class="price-features">
+          <li>Menú con fotos ilimitado</li>
+          <li>Ítems ilimitados</li>
+          <li>Panel de admin propio</li>
+          <li>Pedidos + horarios disponibles</li>
+          <li>QR personalizable</li>
+          <li>Soporte WhatsApp</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Cadena</div>
+        <div class="price-amount">$59 <span>/ mes</span></div>
+        <div class="price-desc">Para 2–5 sucursales.</div>
+        <ul class="price-features">
+          <li>Todo lo anterior</li>
+          <li>Hasta 5 sucursales</li>
+          <li>Menú diferente por local</li>
+          <li>Panel unificado</li>
+          <li>Soporte prioritario</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN DE DESARROLLO CON CLAUDE -->
+<section>
+  <div class="container">
+    <h2><span class="icon">⚙️</span> Roadmap de desarrollo</h2>
+    <p style="color: var(--text-muted); margin-bottom: 32px; font-size: 14px;">
+      Estructura técnica mínima para lanzar el Menú QR + WhatsApp en 2 semanas.
+    </p>
+    <div class="roadmap">
+      <div class="roadmap-step">
+        <div class="step-dot">1</div>
+        <div class="step-body">
+          <div class="time-badge">Días 1–3</div>
+          <h3>Página de menú público (frontend)</h3>
+          <p>Web responsive con categorías, fotos, precios y descripción. URL tipo <code>miapp.com/menu/nombre-restaurante</code>. Sin login para el cliente final, solo ver y elegir.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">2</div>
+        <div class="step-body">
+          <div class="time-badge">Días 3–5</div>
+          <h3>Carrito y envío a WhatsApp</h3>
+          <p>El cliente selecciona ítems → genera un mensaje de WhatsApp pre-formateado con el pedido completo → abre WhatsApp del restaurante con un tap. Sin integración de pagos en MVP.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">3</div>
+        <div class="step-body">
+          <div class="time-badge">Días 5–8</div>
+          <h3>Panel de administración del restaurante</h3>
+          <p>Login simple. El dueño puede: agregar/editar/eliminar platos, subir fotos, marcar como agotado, cambiar precios. Sin complejidades de roles ni permisos en el MVP.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">4</div>
+        <div class="step-body">
+          <div class="time-badge">Días 8–10</div>
+          <h3>Generador de QR + onboarding</h3>
+          <p>Al registrarse, el sistema genera el QR automáticamente listo para imprimir o poner en la mesa. El restaurante se da de alta sin ayuda en menos de 10 minutos.</p>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="step-dot">5</div>
+        <div class="step-body">
+          <div class="time-badge">Días 10–14</div>
+          <h3>Cobro, dominio y primer cliente</h3>
+          <p>Integrar Stripe o MercadoPago para cobro de suscripción. Configurar dominio propio. Cerrar primer restaurante cliente — idealmente con alguien conocido para iterar rápido.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIA DE VENTA -->
+<section>
+  <div class="container">
+    <h2><span class="icon">🚀</span> Cómo venderlo rápido</h2>
+    <div class="rec-box">
+      <h3>La clave: la demo ES la venta</h3>
+      <p>
+        Entras al restaurante, sacás el celular, les mostrás su menú ya cargado (con 3–4 platos que agarraste de Instagram o Google), escanean el QR desde la mesa y hacen un pedido de prueba que les llega al WhatsApp. En ese momento el dueño ve el producto funcionando y el valor es obvio. No hay que explicar nada.
+      </p>
+      <div class="rec-cols">
+        <div class="rec-col">
+          <h4>Canales de venta iniciales</h4>
+          <ul>
+            <li><span>→</span> Visita directa a restaurantes de tu zona</li>
+            <li><span>→</span> Demo pre-cargada para cada prospecto</li>
+            <li><span>→</span> Instagram / TikTok con video del QR funcionando</li>
+            <li><span>→</span> Grupos de WhatsApp de dueños de restaurantes</li>
+            <li><span>→</span> Primer mes gratis para los 5 primeros clientes</li>
+          </ul>
+        </div>
+        <div class="rec-col">
+          <h4>Argumentos de cierre</h4>
+          <ul>
+            <li><span>✓</span> Ahorrás más de $300/año en impresión de menús</li>
+            <li><span>✓</span> Tus clientes hacen pedidos sin esperar al mozo</li>
+            <li><span>✓</span> Cambiás el precio de un plato en 30 segundos</li>
+            <li><span>✓</span> Sin comisiones — el pedido es tuyo directamente</li>
+            <li><span>✓</span> $29/mes: menos que una caja de servilletas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK SUGERIDO -->
+<section>
+  <div class="container">
+    <h2><span class="icon">🛠️</span> Stack tecnológico sugerido</h2>
+    <div class="pain-grid">
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--accent2);">
+        <h3>Frontend</h3>
+        <p><strong>Next.js + TailwindCSS</strong> — Deploy en Vercel gratis, excelente para SEO (el menú del restaurante tiene que ser indexable).</p>
+      </div>
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--accent3);">
+        <h3>Base de datos</h3>
+        <p><strong>Supabase (PostgreSQL)</strong> — Gratuito hasta cierto volumen, tiene auth incluido, backups automáticos.</p>
+      </div>
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--accent);">
+        <h3>Fotos / Archivos</h3>
+        <p><strong>Cloudinary o Supabase Storage</strong> — El dueño sube fotos de sus platos desde el celular. Optimización automática de imágenes.</p>
+      </div>
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--accent4);">
+        <h3>WhatsApp</h3>
+        <p><strong>wa.me link directo</strong> — Para el MVP no necesitás API. El pedido abre WhatsApp con el texto pre-armado. Sin costo, sin aprobaciones de Meta.</p>
+      </div>
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--red);">
+        <h3>Pagos</h3>
+        <p><strong>Stripe o MercadoPago</strong> — Suscripción mensual automática. MercadoPago es ideal para LATAM (acepta tarjetas locales sin fricción).</p>
+      </div>
+      <div class="pain-card" style="border-left: none; border-top: 3px solid var(--text-dim);">
+        <h3>QR</h3>
+        <p><strong>qrcode.js (librería)</strong> — Genera el QR en el browser, descargable como PNG. Cero costo. El restaurante lo imprime en papel o lo pega en la mesa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  Investigación realizada con datos de Toast, Deloitte LATAM, Modern Restaurant Management, EHL Hospitality Insights, Incentivio, Bairu.io, IntegroPOS · Mayo 2026 · Proyecto Restaurantes
+</div>
+
+</body>
+</html>
